@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Prediction History – LIVERCARE AI{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <p class="kicker">Local SQLite Log</p>
+  <h1>Prediction History</h1>
+  <p class="subtitle">Review past educational analyses stored locally in SQLite, download PDF reports, or remove individual records.</p>
+</div>
+
+{% if records %}
+<div class="table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Patient Name</th>
+        <th>Date</th>
+        <th>Age</th>
+        <th>Prediction Result</th>
+        <th>Positive Probability</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in records %}
+      <tr>
+        <td>#{{ item.id }}</td>
+        <td>{{ item.patient_name }}</td>
+        <td>{{ item.date }}</td>
+        <td>{{ item.age }}</td>
+        <td class="{% if item.prediction == 1 %}text-amber{% else %}text-green{% endif %}">
+          <strong>{{ "Positive (1)" if item.prediction == 1 else "Negative (0)" }}</strong>
+        </td>
+        <td>{{ "%.1f"|format(item.positive_probability) }}%</td>
+        <td class="actions-cell">
+          <a href="{{ url_for('results', record_id=item.id) }}" class="link-action">View</a>
+          <a href="{{ url_for('download_report', record_id=item.id) }}" class="link-action">PDF</a>
+          <form method="POST" action="{{ url_for('delete_record', record_id=item.id) }}" onsubmit="return confirm('Delete this prediction record?');">
+            <button type="submit" class="link-danger">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="card empty-state">
+  <h3>No predictions saved yet</h3>
+  <p>Run your first liver blood-test analysis to see results recorded here.</p>
+  <a href="{{ url_for('analysis') }}" class="btn btn-primary">Start Liver Analysis</a>
+</div>
+{% endif %}
+{% endblock %}

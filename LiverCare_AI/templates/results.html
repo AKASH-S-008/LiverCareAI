@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+{% block title %}AI Prediction Results – LIVERCARE AI{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <p class="kicker">Report #{{ record.id }} &middot; {{ record.date }}</p>
+  <h1>AI Prediction Results</h1>
+  <p class="subtitle">Model-estimated binary dataset classification for <strong>{{ record.patient_name }}</strong> ({{ record.age }} yrs, {{ record.gender }}).</p>
+</div>
+
+<div class="results-grid">
+  <div class="card result-banner {% if record.prediction == 1 %}result-positive{% else %}result-negative{% endif %}">
+    <p class="result-kicker">Model Prediction</p>
+    <h2>{{ record.prediction_label }}</h2>
+    <p>
+      {% if record.prediction == 1 %}
+        The input profile resembles records labeled as liver patients (class 1) in the Indian Liver Patient Dataset.
+      {% else %}
+        The input profile resembles records labeled as non-liver patients (class 0) in the Indian Liver Patient Dataset.
+      {% endif %}
+    </p>
+  </div>
+
+  <div class="card probability-card">
+    <p class="result-kicker">Positive-Class Probability</p>
+    <div class="big-percent {% if record.prediction == 1 %}text-amber{% else %}text-green{% endif %}">
+      {{ "%.1f"|format(record.positive_probability) }}%
+    </div>
+    <div class="progress-track" aria-label="Positive-class probability bar">
+      <div class="progress-fill {% if record.prediction == 1 %}fill-amber{% else %}fill-green{% endif %}" style="width: {{ record.positive_probability }}%;"></div>
+    </div>
+    <div class="prob-breakdown">
+      <span>Positive Class (1): <strong>{{ "%.1f"|format(record.positive_probability) }}%</strong></span>
+      <span>Negative Class (0): <strong>{{ "%.1f"|format(record.negative_probability) }}%</strong></span>
+    </div>
+    <p class="prob-note">
+      The displayed percentage represents the model's estimated probability for the positive class in the
+      training dataset. It is not a medically validated estimate of an individual's actual risk.
+    </p>
+  </div>
+</div>
+
+<section class="section-block">
+  <h2>Patient Input Summary</h2>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Parameter</th>
+          <th>Value</th>
+          <th>Unit</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Age</td><td>{{ record.age }}</td><td>years</td></tr>
+        <tr><td>Gender</td><td>{{ record.gender }}</td><td>-</td></tr>
+        <tr><td>Total Bilirubin (TB)</td><td>{{ record.total_bilirubin }}</td><td>mg/dL</td></tr>
+        <tr><td>Direct Bilirubin (DB)</td><td>{{ record.direct_bilirubin }}</td><td>mg/dL</td></tr>
+        <tr><td>Alkaline Phosphotase (Alkphos)</td><td>{{ record.alkaline_phosphotase }}</td><td>IU/L</td></tr>
+        <tr><td>SGPT (ALT)</td><td>{{ record.sgpt }}</td><td>IU/L</td></tr>
+        <tr><td>SGOT (AST)</td><td>{{ record.sgot }}</td><td>IU/L</td></tr>
+        <tr><td>Total Proteins (TP)</td><td>{{ record.total_proteins }}</td><td>g/dL</td></tr>
+        <tr><td>Albumin (ALB)</td><td>{{ record.albumin }}</td><td>g/dL</td></tr>
+        <tr><td>A/G Ratio</td><td>{{ record.ag_ratio }}</td><td>ratio</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section-block">
+  <h2>General Educational Guidance</h2>
+  <div class="card">
+    {% if record.prediction == 1 %}
+      <p>
+        Please consult a qualified doctor or hepatologist to review your official laboratory report.
+        Avoid self-diagnosing or taking unprescribed medications. Prioritize hydration, balanced nutrition,
+        and avoiding alcohol until evaluated by a clinician.
+      </p>
+    {% else %}
+      <p>
+        Continue regular preventive health check-ups with your physician. Maintain a balanced diet, stay
+        physically active, avoid excessive alcohol, and seek medical advice if you ever notice symptoms
+        such as persistent fatigue, abdominal pain, or yellowing of the eyes.
+      </p>
+    {% endif %}
+    <p class="hint">Note: This model requires further validation and probability calibration and does not diagnose specific diseases.</p>
+  </div>
+</section>
+
+<section class="section-block">
+  <h2>Possible Conditions to Discuss with a Doctor</h2>
+  <div class="disclaimer-box" style="margin-top: 0; margin-bottom: 16px;">
+    <p style="margin: 0;">
+      <strong>Important limitation:</strong> The Decision Tree model cannot identify which specific disease a person has
+      because the Indian Liver Patient Dataset only labels records as liver patient (1) or non-liver patient (0).
+      The notes below are strictly <strong>educational reference patterns</strong> based on general adult blood-test ranges,
+      not a model diagnosis or probability estimate.
+    </p>
+  </div>
+
+  {% if conditions_guide %}
+  <div class="disease-grid">
+    {% for item in conditions_guide %}
+    <article class="card">
+      <p class="kicker">{{ item.marker_summary }}</p>
+      <h3>{{ item.pattern }}</h3>
+      <p>{{ item.explanation }}</p>
+      <p style="margin-bottom: 6px;"><strong>Conditions commonly discussed by doctors:</strong></p>
+      <ul style="margin: 0; padding-left: 20px;">
+        {% for cond in item.conditions %}
+          <li>{{ cond }}</li>
+        {% endfor %}
+      </ul>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="card">
+    <p>
+      None of the entered blood-test values exceeded typical adult liver-panel reference ranges
+      (such as elevated bilirubin, ALT/AST, alkaline phosphotase, or low albumin). Because normal
+      lab values cannot rule out every liver condition, consult a doctor if you have any symptoms
+      or risk factors.
+    </p>
+  </div>
+  {% endif %}
+</section>
+
+<section class="section-block">
+  <h2>Model Evaluation (20% Stratified Test Split)</h2>
+  <div class="grid-4">
+    <div class="card metric-box"><span>Accuracy</span><strong>{{ metrics.accuracy }}%</strong></div>
+    <div class="card metric-box"><span>Precision</span><strong>{{ metrics.precision }}%</strong></div>
+    <div class="card metric-box"><span>Recall</span><strong>{{ metrics.recall }}%</strong></div>
+    <div class="card metric-box"><span>F1-Score</span><strong>{{ metrics.f1_score }}%</strong></div>
+  </div>
+  <div class="charts-grid">
+    <figure class="card chart-card">
+      <img src="{{ url_for('static', filename='images/feature_importance.png') }}" alt="Feature Importance">
+      <figcaption>Relative importance of blood-test parameters in the Decision Tree.</figcaption>
+    </figure>
+    <figure class="card chart-card">
+      <img src="{{ url_for('static', filename='images/class_distribution.png') }}" alt="Class Distribution">
+      <figcaption>Distribution of positive and negative records in the ILPD dataset.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="button-group">
+  <a href="{{ url_for('download_report', record_id=record.id) }}" class="btn btn-primary">Download PDF Report</a>
+  <a href="{{ url_for('diseases') }}" class="btn btn-secondary">View Liver Disease Information</a>
+  <a href="{{ url_for('analysis') }}" class="btn btn-secondary">New Analysis</a>
+</div>
+{% endblock %}

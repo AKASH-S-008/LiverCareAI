@@ -1,0 +1,6 @@
+{
+  "name": "LIVERCARE AI",
+  "description": "An educational AI-based liver disease awareness and Decision Tree risk analysis system using the Indian Liver Patient Dataset (ILPD), complete with downloadable Python Flask source code.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

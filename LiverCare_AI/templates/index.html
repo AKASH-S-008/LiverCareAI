@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}LIVERCARE AI – Understand Your Liver Health with AI{% endblock %}
+
+{% block content %}
+<section class="hero-grid">
+  <div class="hero-copy">
+    <p class="kicker">Educational Healthcare Prototype &middot; Decision Tree ML</p>
+    <h1>Understand Your Liver Health with AI</h1>
+    <p class="subtitle">
+      An educational AI-powered system that analyses blood-test parameters and provides
+      preliminary liver-health risk awareness using the Indian Liver Patient Dataset (ILPD).
+    </p>
+    <div class="button-group">
+      <a href="{{ url_for('analysis') }}" class="btn btn-primary">Start Liver Analysis</a>
+      <a href="{{ url_for('diseases') }}" class="btn btn-secondary">Explore Liver Diseases</a>
+    </div>
+  </div>
+
+  <div class="hero-panel">
+    <div class="hero-card">
+      <h3>Key Dataset Facts</h3>
+      <dl class="metric-list">
+        <div><dt>Records Analysed</dt><dd>583</dd></div>
+        <div><dt>Input Parameters</dt><dd>10</dd></div>
+        <div><dt>Classification</dt><dd>Binary</dd></div>
+        <div><dt>Algorithm</dt><dd>Decision Tree</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="section-block">
+  <h2>System Capabilities</h2>
+  <div class="grid-4">
+    <div class="card">
+      <h3>AI-Based Prediction</h3>
+      <p>Uses a scikit-learn Decision Tree Classifier trained on 583 blood-test records to predict binary dataset similarity.</p>
+    </div>
+    <div class="card">
+      <h3>Risk Probability</h3>
+      <p>Calculates model-estimated positive-class and negative-class probabilities mapped directly from class labels.</p>
+    </div>
+    <div class="card">
+      <h3>Liver Disease Information</h3>
+      <p>Includes a separate educational library covering 7 major liver conditions, causes, symptoms, and treatments.</p>
+    </div>
+    <div class="card">
+      <h3>Health Report Generation</h3>
+      <p>Creates downloadable PDF summaries with patient values, prediction details, limitations, and disclaimers.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section-block">
+  <h2>How the System Works</h2>
+  <div class="steps-grid">
+    <div class="step-item"><span>01</span><h4>Enter blood-test values</h4><p>Provide age, gender, and 8 standard liver function test parameters.</p></div>
+    <div class="step-item"><span>02</span><h4>AI analyses the values</h4><p>Python passes your validated inputs through the trained Decision Tree model.</p></div>
+    <div class="step-item"><span>03</span><h4>View the prediction</h4><p>See the binary dataset class prediction and model-estimated probability.</p></div>
+    <div class="step-item"><span>04</span><h4>Explore health information</h4><p>Read educational guides on common liver conditions and prevention.</p></div>
+    <div class="step-item"><span>05</span><h4>Download your report</h4><p>Export a clean PDF report generated with Python and ReportLab.</p></div>
+  </div>
+</section>
+
+<section class="disclaimer-box">
+  <h3>Medical Disclaimer &amp; Model Limitation</h3>
+  <p>
+    This application is an <strong>educational college mini-project</strong> and is <strong>not</strong> a replacement
+    for professional medical advice, diagnosis, or treatment. The Indian Liver Patient Dataset supports only
+    <strong>binary classification</strong> (liver-patient record vs non-liver-patient record). It cannot identify
+    specific conditions such as fatty liver, hepatitis, or cirrhosis.
+  </p>
+</section>
+{% endblock %}

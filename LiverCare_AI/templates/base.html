@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}LIVERCARE AI – Liver Disease Prediction and Risk Analysis{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-row">
+      <a href="{{ url_for('home') }}" class="brand">
+        <svg class="brand-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M5 17.5C5 11.2 10 7 16.5 7C19 7 21 8 22.8 8.6C25.5 9.5 28 10.6 28 14.2C28 18.2 24.4 20.5 20.2 21.1C17.2 21.5 14.2 24.5 9.8 24.5C6.8 24.5 5 21.8 5 17.5Z" stroke="#0D9488" stroke-width="2" fill="#E6F7F5"/>
+          <path d="M16 11V19M13.2 15.8L16 18.6L18.8 15.8" stroke="#0F2A47" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>LIVERCARE AI</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="{{ url_for('home') }}" class="{% if request.endpoint == 'home' %}active{% endif %}">Home</a>
+        <a href="{{ url_for('analysis') }}" class="{% if request.endpoint == 'analysis' %}active{% endif %}">Analysis</a>
+        <a href="{{ url_for('diseases') }}" class="{% if request.endpoint == 'diseases' %}active{% endif %}">Diseases</a>
+        <a href="{{ url_for('history') }}" class="{% if request.endpoint == 'history' %}active{% endif %}">History</a>
+      </nav>
+
+      <a href="{{ url_for('analysis') }}" class="btn btn-primary btn-sm">Start Analysis</a>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <p><strong>LIVERCARE AI</strong> &middot; Educational College Mini-Project (Python, Flask &amp; Decision Tree ML)</p>
+      <p class="footer-disclaimer">Not a medical diagnosis tool. Always consult a qualified healthcare professional.</p>
+    </div>
+  </footer>
+</body>
+</html>

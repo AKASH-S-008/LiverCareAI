@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Liver Disease Information – LIVERCARE AI{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <p class="kicker">Educational Reference Module</p>
+  <h1>Liver Disease Library</h1>
+  <p class="subtitle">
+    Learn about seven major liver conditions, their causes, symptoms, and treatments.
+    <strong>Important:</strong> This library is for education only — the Decision Tree prediction model cannot identify specific diseases.
+  </p>
+</div>
+
+<div class="disease-grid">
+  {% for disease in diseases %}
+  <article class="card disease-card">
+    <p class="kicker">{{ disease.category }}</p>
+    <h2>{{ disease.name }}</h2>
+    <p>{{ disease.summary }}</p>
+    <details class="disease-details">
+      <summary class="btn btn-secondary btn-sm">Learn More</summary>
+      <div class="detail-body">
+        <h4>Common Causes</h4>
+        <ul>
+          {% for item in disease.causes %}<li>{{ item }}</li>{% endfor %}
+        </ul>
+
+        <h4>Common Symptoms</h4>
+        <ul>
+          {% for item in disease.symptoms %}<li>{{ item }}</li>{% endfor %}
+        </ul>
+
+        <h4>Available Treatment</h4>
+        <p>{{ disease.treatment }}</p>
+
+        <h4>Can It Be Cured or Reversed?</h4>
+        <p>{{ disease.curable_or_reversible }}</p>
+
+        <h4>When to Seek Medical Help</h4>
+        <p>{{ disease.when_to_seek_help }}</p>
+      </div>
+    </details>
+  </article>
+  {% endfor %}
+</div>
+{% endblock %}

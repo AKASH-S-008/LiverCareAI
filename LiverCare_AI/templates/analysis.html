@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Patient Analysis – LIVERCARE AI{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <p class="kicker">Blood-Test Screening Form</p>
+  <h1>Patient Liver Analysis</h1>
+  <p class="subtitle">Enter patient details and standard liver function test values. All mandatory fields must be positive or non-negative numbers.</p>
+</div>
+
+{% if errors %}
+<div class="alert alert-error">
+  <strong>Please fix the following issues:</strong>
+  <ul>
+    {% for err in errors %}
+      <li>{{ err }}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
+
+<form method="POST" action="{{ url_for('analysis') }}" class="form-card" novalidate>
+  <section class="form-section">
+    <h2>Section A: Patient Details</h2>
+    <div class="form-grid-3">
+      <div class="field">
+        <label for="patient_name">Patient Name <span class="muted">(optional)</span></label>
+        <input type="text" id="patient_name" name="patient_name" placeholder="e.g., Arjun Kumar" value="{{ form_values.get('patient_name', '') }}">
+      </div>
+      <div class="field">
+        <label for="age">Age (years) *</label>
+        <input type="number" id="age" name="age" min="1" max="120" step="1" required placeholder="e.g., 45" value="{{ form_values.get('age', '') }}">
+      </div>
+      <div class="field">
+        <label for="gender">Gender *</label>
+        <select id="gender" name="gender" required>
+          <option value="">Select gender</option>
+          <option value="Male" {% if form_values.get('gender') == 'Male' %}selected{% endif %}>Male</option>
+          <option value="Female" {% if form_values.get('gender') == 'Female' %}selected{% endif %}>Female</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <section class="form-section">
+    <h2>Section B: Blood Test Values</h2>
+    <p class="hint">Age and gender are already collected above, so they are not repeated here.</p>
+    <div class="form-grid-2">
+      <div class="field">
+        <label for="total_bilirubin">Total Bilirubin (mg/dL) *</label>
+        <input type="number" id="total_bilirubin" name="total_bilirubin" min="0" step="any" required placeholder="e.g., 0.9" value="{{ form_values.get('total_bilirubin', '') }}">
+      </div>
+      <div class="field">
+        <label for="direct_bilirubin">Direct Bilirubin (mg/dL) *</label>
+        <input type="number" id="direct_bilirubin" name="direct_bilirubin" min="0" step="any" required placeholder="e.g., 0.2" value="{{ form_values.get('direct_bilirubin', '') }}">
+      </div>
+      <div class="field">
+        <label for="alkaline_phosphotase">Alkaline Phosphotase (IU/L) *</label>
+        <input type="number" id="alkaline_phosphotase" name="alkaline_phosphotase" min="0" step="any" required placeholder="e.g., 190" value="{{ form_values.get('alkaline_phosphotase', '') }}">
+      </div>
+      <div class="field">
+        <label for="sgpt">SGPT / ALT (IU/L) *</label>
+        <input type="number" id="sgpt" name="sgpt" min="0" step="any" required placeholder="e.g., 28" value="{{ form_values.get('sgpt', '') }}">
+      </div>
+      <div class="field">
+        <label for="sgot">SGOT / AST (IU/L) *</label>
+        <input type="number" id="sgot" name="sgot" min="0" step="any" required placeholder="e.g., 32" value="{{ form_values.get('sgot', '') }}">
+      </div>
+      <div class="field">
+        <label for="total_proteins">Total Proteins (g/dL) *</label>
+        <input type="number" id="total_proteins" name="total_proteins" min="0" step="any" required placeholder="e.g., 6.8" value="{{ form_values.get('total_proteins', '') }}">
+      </div>
+      <div class="field">
+        <label for="albumin">Albumin (g/dL) *</label>
+        <input type="number" id="albumin" name="albumin" min="0" step="any" required placeholder="e.g., 3.5" value="{{ form_values.get('albumin', '') }}">
+      </div>
+      <div class="field">
+        <label for="ag_ratio">A/G Ratio *</label>
+        <input type="number" id="ag_ratio" name="ag_ratio" min="0" step="any" required placeholder="e.g., 1.0" value="{{ form_values.get('ag_ratio', '') }}">
+      </div>
+    </div>
+  </section>
+
+  <div class="form-actions">
+    <button type="submit" class="btn btn-primary btn-lg">ANALYSE MY LIVER HEALTH</button>
+    <a href="{{ url_for('home') }}" class="btn btn-secondary">Cancel</a>
+  </div>
+</form>
+{% endblock %}
